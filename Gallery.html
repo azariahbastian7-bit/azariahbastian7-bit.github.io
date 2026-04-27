@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sugar Sands Bakery - Caribbean Gallery</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe6ee, #fff3e6);
+}
+
+h1 {
+  text-align: center;
+  padding: 20px;
+  color: #b86b8a;
+}
+
+.section {
+  padding: 20px;
+}
+
+.section h2 {
+  color: #6d4c41;
+}
+
+.scroll-row {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  padding: 10px;
+}
+
+.scroll-row img {
+  height: 180px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.scroll-row img:hover {
+  transform: scale(1.05);
+}
+
+/* Modal */
+#modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+  justify-content: center;
+  align-items: center;
+}
+
+#modal img {
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌴 Sweet Caribbean Visuals</h1>
+
+<!-- ================= CAKES & PASTRIES ================= -->
+<div class="section">
+<h2>🍰 Cakes & Pastries</h2>
+
+<div class="scroll-row">
+
+  <!-- Rum Cake -->
+  <img src="https://images.pexels.com/photos/4109998/pexels-photo-4109998.jpeg" alt="Rum Cake">
+
+  <!-- Caribbean bundt cake style -->
+  <img src="https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg" alt="Bundt Cake">
+
+  <!-- Pineapple Upside Down Cake -->
+  <img src="https://images.pexels.com/photos/8472637/pexels-photo-8472637.jpeg" alt="Pineapple Cake">
+
+</div>
+</div>
+
+<!-- ================= TRADITIONAL TREATS ================= -->
+<div class="section">
+<h2>🥥 Traditional Caribbean Treats</h2>
+
+<div class="scroll-row">
+
+  <!-- Coconut Tart -->
+  <img src="https://images.pexels.com/photos/4109944/pexels-photo-4109944.jpeg" alt="Coconut Tart">
+
+  <!-- Caribbean fruit tart -->
+  <img src="https://images.pexels.com/photos/1120970/pexels-photo-1120970.jpeg" alt="Fruit Tart">
+
+  <!-- Island baked pastry -->
+  <img src="https://images.pexels.com/photos/4109995/pexels-photo-4109995.jpeg" alt="Caribbean Pastry">
+
+</div>
+</div>
+
+<!-- ================= TROPICAL DRINKS ================= -->
+<div class="section">
+<h2>🍹 Tropical Drinks</h2>
+
+<div class="scroll-row">
+
+  <!-- Sky Juice (coconut drink) -->
+  <img src="https://images.pexels.com/photos/544961/pexels-photo-544961.jpeg" alt="Sky Juice">
+
+  <!-- Switcha (lime drink) -->
+  <img src="https://images.pexels.com/photos/338713/pexels-photo-338713.jpeg" alt="Switcha Limeade">
+
+  <!-- Mango Smoothie -->
+  <img src="https://images.pexels.com/photos/373882/pexels-photo-373882.jpeg" alt="Mango Smoothie">
+
+  <!-- Coconut Water -->
+  <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg" alt="Coconut Water">
+
+</div>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" onclick="this.style.display='none'">
+  <img id="modalImg">
+</div>
+
+<script>
+const images = document.querySelectorAll("img:not(#modal img)");
+
+images.forEach(img => {
+  img.onclick = function () {
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("modalImg").src = this.src;
+  }
+});
+</script>
+
+</body>
+</html>

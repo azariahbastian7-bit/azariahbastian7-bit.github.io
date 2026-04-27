@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sugar Sands Bakery</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background-color: #FFF8F0;
+}
+
+/* Header */
+header {
+    background: linear-gradient(to right, #FFC857, #F5F83A);
+    padding: 20px;
+    text-align: center;
+}
+
+/* Navigation */
+nav {
+    background-color: #3EC1C9;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Banner */
+.banner img {
+    width: 80%;
+    height: 300px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+/* Special */
+.special {
+    background-color: #F5F83A;
+    padding: 15px;
+    margin: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Desserts */
+.desserts {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background-color: #7ED9C3;
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.3s;
+}
+
+/* Bounce Effect */
+.card:hover {
+    transform: scale(1.15) translateY(-10px);
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Sugar Sands Bakery</h1>
+    <p>A Taste of the Islands in Every Bite!</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="story.html">Our Story</a>
+    <a href="Gallery.html">Gallery</a>
+    <a href="Menu.html">Menu</a>
+</nav>
+
+<!-- Rotating Banner -->
+<div class="banner">
+   <section style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; padding:20px; background:#fffaf6;">
+
+  <img src="https://images.pexels.com/photos/32707853/pexels-photo-32707853.jpeg" 
+       alt="Croissants on plate"
+       style="width:100%; border-radius:14px; object-fit:cover;">
+
+  <img src="https://images.pexels.com/photos/3026804/pexels-photo-3026804.jpeg" 
+       alt="Cupcakes with pastel frosting"
+       style="width:100%; border-radius:14px; object-fit:cover;">
+
+  <img src="https://images.pexels.com/photos/1120970/pexels-photo-1120970.jpeg" 
+       alt="Strawberry tart"
+       style="width:100%; border-radius:14px; object-fit:cover;">
+
+  <img src="https://images.pexels.com/photos/3992208/pexels-photo-3992208.jpeg" 
+       alt="Macarons assortment"
+       style="width:100%; border-radius:14px; object-fit:cover;">
+
+  <img src="https://images.pexels.com/photos/3776947/pexels-photo-3776947.jpeg" 
+       alt="Bakery flat lay with coffee"
+       style="width:100%; border-radius:14px; object-fit:cover;">
+</section>
+</div>
+
+<!-- Special -->
+<div class="special">
+    <h2>Today's Special</h2>
+    <p>Pineapple Coconut Tart 🍍🥥</p>
+</div>
+
+<!-- Desserts -->
+<div class="desserts">
+    <div class="card">🍰 Rum Cake</div>
+    <div class="card">🥥 Coconut Bread</div>
+    <div class="card">🍹 Mango Smoothie</div>
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+    <source src="https://pixabay.com/music/beats-soft-background-music-515502/" type="audio/mpeg">
+</audio>
+
+
+</body>
+</html>

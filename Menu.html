@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sugar Sands Bakery - Menu</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg, #ffe6ee, #fff3e6);
+}
+
+h1 {
+  text-align: center;
+  color: #b97a95;
+  padding: 20px;
+}
+
+.menu-section {
+  width: 80%;
+  margin: auto;
+}
+
+.item {
+  background: #ffffff;
+  margin: 10px 0;
+  padding: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+}
+
+.item:hover {
+  background: #ffe9f0;
+}
+
+/* Tooltip (ingredients on hover) */
+.item span {
+  display: none;
+  font-size: 13px;
+  color: #555;
+}
+
+.item:hover span {
+  display: block;
+}
+
+/* Popup for pairing suggestions */
+#popup {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍽️ Menu</h1>
+
+<div class="menu-section">
+
+<!-- Desserts -->
+<h2>Desserts</h2>
+
+<div class="item" onclick="showPairing('Guava Duff pairs well with vanilla ice cream and coconut drizzle.')">
+Guava Duff – $4.50
+<span>Ingredients: guava, flour, sugar, spices</span>
+</div>
+
+<div class="item" onclick="showPairing('Coconut Tart pairs well with mango smoothie or rum glaze.')">
+Coconut Tart – $4.00
+<span>Ingredients: coconut, pastry crust, sugar</span>
+</div>
+
+<div class="item" onclick="showPairing('Pineapple Upside-Down Cake pairs well with whipped cream.')">
+Pineapple Upside-Down Cake – $5.50
+<span>Ingredients: pineapple, caramel, cake batter</span>
+</div>
+
+<div class="item" onclick="showPairing('Rum Cake pairs well with coffee or vanilla ice cream.')">
+Bahamian Rum Cake – $9.00
+<span>Ingredients: rum, dried fruit, cake mix</span>
+</div>
+
+<!-- Drinks -->
+<h2>Drinks</h2>
+
+<div class="item" onclick="showPairing('Sky Juice pairs well with coconut desserts.')">
+Sky Juice – $5.00
+<span>Ingredients: coconut water, milk, nutmeg</span>
+</div>
+
+<div class="item" onclick="showPairing('Switcha pairs well with light pastries.')">
+Switcha (Limeade) – $2.00
+<span>Ingredients: lime, sugar, water</span>
+</div>
+
+<div class="item" onclick="showPairing('Coconut Water pairs well with tropical cakes.')">
+Coconut Water – $3.50
+<span>Ingredients: fresh coconut</span>
+</div>
+
+<div class="item" onclick="showPairing('Mango Smoothie pairs well with tarts.')">
+Mango Smoothie – $6.00
+<span>Ingredients: mango, milk, ice</span>
+</div>
+
+<!-- Specials -->
+<h2>Specials</h2>
+
+<div class="item" onclick="showPairing('Dessert Combo Plate pairs well with any tropical drink.')">
+Dessert Combo Plate – $10.00
+</div>
+
+<div class="item" onclick="showPairing('Tropical Drink Flight pairs well with coconut tart and guava desserts.')">
+Tropical Drink Flight – $9.00
+</div>
+
+</div>
+
+<!-- Popup -->
+<div id="popup"></div>
+
+<script>
+function showPairing(text) {
+  let popup = document.getElementById("popup");
+  popup.style.display = "block";
+  popup.innerText = text;
+
+  setTimeout(() => {
+    popup.style.display = "none";
+  }, 4000);
+}
+</script>
+
+</body>
+</html>

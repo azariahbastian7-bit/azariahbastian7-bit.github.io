@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Story</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #FFF8F0;
+    text-align: center;
+}
+
+/* Timeline */
+.timeline div {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px;
+    background: #FFC857;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Ingredients */
+.ingredients span {
+    margin: 10px;
+    font-size: 20px;
+    cursor: help;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Our Story</h1>
+
+<p>
+Sugar Sands Bakery was inspired by the vibrant flavors of the Bahamas,
+bringing tropical sweetness and culture together in every bite.
+</p>
+
+<!-- Timeline -->
+<div class="timeline">
+    <div onclick="showInfo('2018: The idea was born 🌱')">2018</div>
+    <div onclick="showInfo('2020: First bakery opened 🏝️')">2020</div>
+    <div onclick="showInfo('2025: Expanded nationwide 🚀')">2025</div>
+</div>
+
+<p id="info"></p>
+
+<!-- Ingredients -->
+<div class="ingredients">
+    <span title="Coconut adds rich tropical flavor!">🥥 Coconut</span>
+    <span title="Guava is sweet and tangy!">🍈 Guava</span>
+    <span title="Pineapple is juicy and bright!">🍍 Pineapple</span>
+</div>
+
+<script>
+function showInfo(text) {
+    document.getElementById("info").innerText = text;
+}
+</script>
+
+</body>
+</html>
