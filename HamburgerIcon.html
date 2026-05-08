@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sugar Sands Bakery</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
+/* NAVBAR */
+.navbar {
+  background: #ff69b4;
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+}
+
+/* HAMBURGER */
+.hamburger {
+  font-size: 24px;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+/* SIDEBAR MENU */
+.menu {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  width: 250px;
+  height: 100%;
+  background: #fff;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  padding-top: 60px;
+}
+
+.menu a {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #333;
+}
+
+.menu a:hover {
+  background: #ffe9f0;
+}
+
+/* PAGE CONTENT */
+.page {
+  display: none;
+  padding: 20px;
+}
+
+.active {
+  display: block;
+}
+
+/* FAQ */
+.faq button {
+  width: 100%;
+  margin: 5px 0;
+  padding: 10px;
+  border: none;
+  background: #ffb6c1;
+  cursor: pointer;
+}
+
+/* FORM */
+input, textarea {
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+}
+
+/* SOCIAL LINKS */
+.social a {
+  display: block;
+  margin: 5px 0;
+  color: #ff1493;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <h2>Sugar Sands Bakery</h2>
+</div>
+
+<!-- SIDEBAR -->
+<div id="menu" class="menu">
+  <a href="#" onclick="showPage('customer')">Customer Service</a>
+  <a href="#" onclick="showPage('connect')">Connect With Us</a>
+</div>
+
+<!-- CUSTOMER SERVICE PAGE -->
+<div id="customer" class="page active">
+  <h2>Customer Service</h2>
+
+  <!-- FAQ -->
+  <h3>FAQs</h3>
+  <div class="faq">
+    <button onclick="quickAnswer('We are open 9 AM - 6 PM daily.')">Hours?</button>
+    <button onclick="quickAnswer('Yes! We offer delivery.')">Do you deliver?</button>
+    <button onclick="quickAnswer('Pickup orders are ready in 15-30 minutes.')">Prep time?</button>
+  </div>
+
+  <p id="answer"></p>
+
+  <!-- EMAIL FORM -->
+  <h3>Email Support</h3>
+  <input type="text" placeholder="Your Name">
+  <input type="email" placeholder="Your Email">
+  <textarea placeholder="Your message"></textarea>
+  <button onclick="sendEmail()">Send</button>
+</div>
+
+<!-- CONNECT PAGE -->
+<div id="connect" class="page">
+  <h2>Connect With Us</h2>
+
+  <!-- SOCIALS -->
+<h3>Social Media</h3>
+<div class="social">
+  <a href="https://www.instagram.com/" target="_blank">
+    <i class="fab fa-instagram"></i> Instagram
+  </a>
+
+  <a href="https://www.facebook.com/" target="_blank">
+    <i class="fab fa-facebook"></i> Facebook
+  </a>
+
+  <a href="https://www.tiktok.com/" target="_blank">
+    <i class="fab fa-tiktok"></i> TikTok
+  </a>
+  </div>
+
+  <!-- CONTACT -->
+  <h3>Contact Info</h3>
+  <p>📞 Phone: (242) 456-6450</p>
+  <p>📧 Email: sugarsandsbakery@email.com</p>
+</div>
+
+<script>
+// Toggle menu
+function toggleMenu() {
+  let menu = document.getElementById("menu");
+  menu.style.left = (menu.style.left === "0px") ? "-250px" : "0px";
+}
+
+// Switch pages
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(pageId).classList.add("active");
+  toggleMenu();
+}
+
+// FAQ quick answers
+function quickAnswer(text) {
+  document.getElementById("answer").innerText = text;
+}
+
+// Fake email send
+function sendEmail() {
+  alert("Message sent! We'll get back to you soon.");
+}
+</script>
+
+</body>
+</html>

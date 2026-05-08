@@ -18,8 +18,35 @@ h1 {
 }
 
 .menu-section {
-  width: 80%;
+  width: 60%;
   margin: auto;
+}
+
+/* CART */
+.cart {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 250px;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.cart button {
+  background: #ff6b81;
+  border: none;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
 .item {
@@ -29,14 +56,13 @@ h1 {
   border-radius: 12px;
   cursor: pointer;
   transition: 0.3s;
-  position: relative;
 }
 
 .item:hover {
   background: #ffe9f0;
 }
 
-/* Tooltip (ingredients on hover) */
+/* Tooltip */
 .item span {
   display: none;
   font-size: 13px;
@@ -47,7 +73,7 @@ h1 {
   display: block;
 }
 
-/* Popup for pairing suggestions */
+/* Popup */
 #popup {
   display: none;
   position: fixed;
@@ -65,62 +91,83 @@ h1 {
 
 <h1>🍽️ Menu</h1>
 
+<!-- CART -->
+<div class="cart">
+  <h3>🛒 Cart</h3>
+  <div id="cartItems"></div>
+  <p><strong>Total: $<span id="total">0</span></strong></p>
+  <h4>Customer Info</h4>
+
+  <label>Name:</label>
+  <input type="text" id="customerName" placeholder="Your name">
+
+  <label>Phone Number:</label>
+  <input type="text" id="phone" placeholder="123-456-7890">
+
+  <label>Pickup or Delivery:</label>
+  <select id="orderType" onchange="toggleAddress()">
+    <option value="Pickup">Pickup</option>
+    <option value="Delivery">Delivery</option>
+  </select>
+
+  <div id="addressField" style="display:none;">
+    <label>Delivery Address:</label>
+    <input type="text" id="address" placeholder="Enter address">
+  </div>
+
+  <br>
+
+  <button onclick="clearCart()">Clear Cart</button>
+  <button onclick="placeOrder()">Order</button>
+</div>
+
 <div class="menu-section">
 
-<!-- Desserts -->
 <h2>Desserts</h2>
 
-<div class="item" onclick="showPairing('Guava Duff pairs well with vanilla ice cream and coconut drizzle.')">
+<div class="item" onclick="handleItem('Guava Duff', 4.50, 'Guava Duff pairs well with vanilla ice cream and coconut drizzle.')">
 Guava Duff – $4.50
 <span>Ingredients: guava, flour, sugar, spices</span>
 </div>
 
-<div class="item" onclick="showPairing('Coconut Tart pairs well with mango smoothie or rum glaze.')">
+<div class="item" onclick="handleItem('Coconut Tart', 4.00, 'Coconut Tart pairs well with mango smoothie or rum glaze.')">
 Coconut Tart – $4.00
 <span>Ingredients: coconut, pastry crust, sugar</span>
 </div>
 
-<div class="item" onclick="showPairing('Pineapple Upside-Down Cake pairs well with whipped cream.')">
+<div class="item" onclick="handleItem('Pineapple Upside-Down Cake', 5.50, 'Pairs well with whipped cream.')">
 Pineapple Upside-Down Cake – $5.50
-<span>Ingredients: pineapple, caramel, cake batter</span>
 </div>
 
-<div class="item" onclick="showPairing('Rum Cake pairs well with coffee or vanilla ice cream.')">
+<div class="item" onclick="handleItem('Bahamian Rum Cake', 9.00, 'Pairs well with coffee or vanilla ice cream.')">
 Bahamian Rum Cake – $9.00
-<span>Ingredients: rum, dried fruit, cake mix</span>
 </div>
 
-<!-- Drinks -->
 <h2>Drinks</h2>
 
-<div class="item" onclick="showPairing('Sky Juice pairs well with coconut desserts.')">
+<div class="item" onclick="handleItem('Sky Juice', 5.00, 'Pairs well with coconut desserts.')">
 Sky Juice – $5.00
-<span>Ingredients: coconut water, milk, nutmeg</span>
 </div>
 
-<div class="item" onclick="showPairing('Switcha pairs well with light pastries.')">
-Switcha (Limeade) – $2.00
-<span>Ingredients: lime, sugar, water</span>
+<div class="item" onclick="handleItem('Switcha', 2.00, 'Pairs well with light pastries.')">
+Switcha – $2.00
 </div>
 
-<div class="item" onclick="showPairing('Coconut Water pairs well with tropical cakes.')">
+<div class="item" onclick="handleItem('Coconut Water', 3.50, 'Pairs well with tropical cakes.')">
 Coconut Water – $3.50
-<span>Ingredients: fresh coconut</span>
 </div>
 
-<div class="item" onclick="showPairing('Mango Smoothie pairs well with tarts.')">
+<div class="item" onclick="handleItem('Mango Smoothie', 6.00, 'Pairs well with tarts.')">
 Mango Smoothie – $6.00
-<span>Ingredients: mango, milk, ice</span>
 </div>
 
-<!-- Specials -->
 <h2>Specials</h2>
 
-<div class="item" onclick="showPairing('Dessert Combo Plate pairs well with any tropical drink.')">
+<div class="item" onclick="handleItem('Dessert Combo Plate', 10.00, 'Pairs well with any tropical drink.')">
 Dessert Combo Plate – $10.00
 </div>
 
-<div class="item" onclick="showPairing('Tropical Drink Flight pairs well with coconut tart and guava desserts.')">
+<div class="item" onclick="handleItem('Tropical Drink Flight', 9.00, 'Pairs well with coconut tart.')">
 Tropical Drink Flight – $9.00
 </div>
 
@@ -130,6 +177,69 @@ Tropical Drink Flight – $9.00
 <div id="popup"></div>
 
 <script>
+let cart = [];
+
+// Handles BOTH pairing + cart
+function handleItem(name, price, pairingText) {
+  showPairing(pairingText);
+  addToCart(name, price);
+}
+
+// Add item
+function addToCart(name, price) {
+  cart.push({ name, price });
+  updateCart();
+}
+
+// Update cart
+function updateCart() {
+  const cartDiv = document.getElementById("cartItems");
+  const totalDisplay = document.getElementById("total");
+
+  cartDiv.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    total += item.price;
+
+    let div = document.createElement("div");
+    div.classList.add("cart-item");
+
+    div.innerHTML = `
+      ${item.name} - $${item.price.toFixed(2)}
+      <button onclick="removeItem(${index})">❌</button>
+    `;
+
+    cartDiv.appendChild(div);
+  });
+
+  totalDisplay.innerText = total.toFixed(2);
+}
+
+// Remove item
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+// Clear cart
+function clearCart() {
+  cart = [];
+  updateCart();
+}
+
+// Order button
+function placeOrder() {
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  alert("Order placed! 🎉");
+  clearCart();
+}
+
+// Popup
 function showPairing(text) {
   let popup = document.getElementById("popup");
   popup.style.display = "block";
@@ -137,9 +247,10 @@ function showPairing(text) {
 
   setTimeout(() => {
     popup.style.display = "none";
-  }, 4000);
+  }, 3000);
 }
 </script>
+
 
 </body>
 </html>

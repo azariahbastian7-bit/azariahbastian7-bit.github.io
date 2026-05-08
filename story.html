@@ -31,8 +31,38 @@ body {
 
 </head>
 <body>
+ <header>
+        <h1>Sugar Sands Bakery</h1>
+        <p><i>Authentic Bahamian Desserts & Drinks</i></p>
+    </header>
 
-<h1>Our Story</h1>
+    <div class="container">
+
+        <h2>Our Story</h2>
+
+        <p>
+            Sugar Sands Bakery was created to bring authentic Bahamian desserts
+            and drinks to a wider audience. Inspired by island traditions,
+            every recipe blends culture, history, and sweetness.
+        </p>
+
+        <p>
+            The owner started the business after growing up surrounded by homemade
+            island treats shared with family and friends. She wanted to create a
+            bakery that keeps Bahamian traditions alive while sharing the flavors
+            of the islands with new customers everywhere.
+        </p>
+
+    <button onclick="changeTheme()">
+    Island Vibes
+</button>
+
+<p id="message"></p>
+
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="OurStory.js"></script>
 
 <p>
 Sugar Sands Bakery was inspired by the vibrant flavors of the Bahamas,
@@ -43,7 +73,7 @@ bringing tropical sweetness and culture together in every bite.
 <div class="timeline">
     <div onclick="showInfo('2018: The idea was born 🌱')">2018</div>
     <div onclick="showInfo('2020: First bakery opened 🏝️')">2020</div>
-    <div onclick="showInfo('2025: Expanded nationwide 🚀')">2025</div>
+    <div onclick="showInfo('2025: Expanded throughout the islands 🌴')">2025</div>
 </div>
 
 <p id="info"></p>
@@ -59,6 +89,7 @@ bringing tropical sweetness and culture together in every bite.
 function showInfo(text) {
     document.getElementById("info").innerText = text;
 }
+
 </script>
 
 </body>
